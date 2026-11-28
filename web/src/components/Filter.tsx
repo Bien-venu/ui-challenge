@@ -20,7 +20,7 @@ const Filter = ({ selected, onSelect }: FilterProps) => {
         <button
           key={category}
           onClick={() => onSelect(category)}
-          className={`px-6 py-2 rounded-full border border-black/10 text-base whitespace-nowrap transition-colors ${
+          className={`px-6 cursor-pointer py-2 rounded-full border border-black/10 text-base whitespace-nowrap transition-colors ${
             selected === category
               ? "bg-primary text-white"
               : "bg-white text-black hover:bg-primary/10"
