@@ -1,10 +1,17 @@
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Search01Icon } from "@hugeicons/core-free-icons";
 
 const Search = () => {
   return (
-    <div className="bg-white rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
-      {/* <input type="text" placeholder="Search..." className="bg-transparent focus:outline-none" /> */}
+    <div className=" rounded-2xl bg-white px-4 items-center gap-2 border flex overflow-hidden w-full">
+      <HugeiconsIcon icon={Search01Icon} size={26} />
+      <input
+        type="text"
+        placeholder="Search topics, e.g. dismissal"
+        className=" focus:outline-none py-4 w-full h-full"
+      />
     </div>
-  )
-}
+  );
+};
 
-export default Search
+export default Search;
