@@ -1,11 +1,16 @@
 import Profile from "./Profile";
 import Search from "./Search";
 
-const Header = () => {
+interface HeaderProps {
+  search: string;
+  onSearch: (value: string) => void;
+}
+
+const Header = ({ search, onSearch }: HeaderProps) => {
   return (
-    <div className="bg-primary flex flex-col gap-6 h-fit pb-14 px-20 pt-32">
+    <div className="bg-primary flex flex-col gap-6 h-fit pb-14 px-20 pt-28">
       <Profile />
-      <Search />
+      <Search search={search} onSearch={onSearch} />
     </div>
   );
 };
