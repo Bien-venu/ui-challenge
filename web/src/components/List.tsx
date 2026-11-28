@@ -1,6 +1,8 @@
-import { MOCK_TOPICS } from "../data/mockTopics";
+import { useEffect, useState } from "react";
+import { getTopics } from "../services/topicService";
 import Card from "./Card";
 import type { FilterCategory } from "./MainScreen";
+import type { Topic } from "../data/mockTopics";
 
 interface ListProps {
   category: FilterCategory;
@@ -8,7 +10,22 @@ interface ListProps {
 }
 
 const List = ({ category, search }: ListProps) => {
-  const topics = MOCK_TOPICS.topics.filter((topic) => {
+  const [topics, setTopics] = useState<Topic[]>([]);
+
+  useEffect(() => {
+    const fetchTopics = async () => {
+      try {
+        const data = await getTopics();
+        setTopics(data.topics);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchTopics();
+  }, []);
+
+  const filteredTopics = topics.filter((topic) => {
     const matchesCategory = category === "All" || topic.category === category;
 
     const matchesSearch =
@@ -19,17 +36,17 @@ const List = ({ category, search }: ListProps) => {
   });
 
   return (
-    <div className="flex overflow-hidden flex-col h-full gap-6">
+    <div className="flex overflow-hidden flex-col  h-full gap-6">
       <p className="text-black/70 text-base">{topics.length} topics</p>
 
-      {topics.length === 0 ? (
+      {filteredTopics.length === 0 ? (
         <div className="flex rounded-2xl bg-black/5 flex-col items-center justify-center h-full gap-4">
           <p className="text-black/70 text-base">No topics found</p>
         </div>
       ) : (
-        <div className="gap-4 grid grid-cols-3 overflow-auto h-full">
-          {topics.map((topic) => (
-            <Card topic={topic} />
+        <div className="gap-4 grid grid-cols-3 overflow-auto pr-6 h-full">
+          {filteredTopics.map((topic) => (
+            <Card topic={topic} key={topic.id} />
           ))}
         </div>
       )}
