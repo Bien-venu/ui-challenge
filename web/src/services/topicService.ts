@@ -11,8 +11,10 @@ export const getTopics = async (): Promise<TopicsResponse> => {
   const response = await fetch(API_URL);
 
   if (!response.ok) {
-    throw new Error("Failed to fetch topics");
+    throw new Error(`Failed to fetch topics: ${response.status}`);
   }
 
-  return response.json();
+  const data: TopicsResponse = await response.json();
+
+  return data;
 };
