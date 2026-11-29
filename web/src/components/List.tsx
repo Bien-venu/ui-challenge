@@ -44,7 +44,7 @@ const List = ({ category, search }: ListProps) => {
           <p className="text-black/70 text-base">No topics found</p>
         </div>
       ) : (
-        <div className="gap-4 grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 overflow-auto sm:pr-6 h-full">
+        <div className="gap-4 grid sm:grid-cols-2 grid-cols-1 xl:grid-cols-3 overflow-auto sm:pr-6 h-full">
           {filteredTopics.map((topic) => (
             <Card topic={topic} key={topic.id} />
           ))}
