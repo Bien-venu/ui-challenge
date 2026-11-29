@@ -8,7 +8,7 @@ interface HeaderProps {
 
 const Header = ({ search, onSearch }: HeaderProps) => {
   return (
-    <div className="bg-primary flex flex-col gap-6 h-fit pb-14 px-20 pt-28">
+    <div className="bg-primary flex flex-col gap-6 h-fit pb-14 px-6 sm:px-12 lg:px-20 pt-28">
       <Profile />
       <Search search={search} onSearch={onSearch} />
     </div>

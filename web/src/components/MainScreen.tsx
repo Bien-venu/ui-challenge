@@ -26,7 +26,7 @@ const MainScreen = ({ search }: MainScreenProps) => {
   }, [search]);
 
   return (
-    <div className="flex flex-col w-full h-full overflow-hidden gap-6 py-6 px-20">
+    <div className="flex flex-col w-full h-full overflow-hidden gap-6 py-6 px-6 sm:px-12 lg:px-20">
       <Filter selected={selectedCategory} onSelect={setSelectedCategory} />
 
       <List category={selectedCategory} search={debouncedSearch} />
