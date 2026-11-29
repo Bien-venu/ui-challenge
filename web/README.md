@@ -1,4 +1,4 @@
-# Mbaza Ubutabera AI — Legal Topics Screen
+# Legal Topics Screen
 
 A web implementation of the Artisans Labs Frontend Interview Challenge (Web track). The screen lets users browse a list of legal topics, narrow them by category, and search by title or summary.
 
@@ -6,14 +6,6 @@ The interface follows the challenge's Figma design: a dark header with the produ
 
 Challenge: [Artisans Labs Frontend Interview Challenge](https://www.figma.com/design/RNgAixDoS42gVqMxfEG8qN/Artisans-Labs-Interview-Scorecard?node-id=0-1&t=LE3iu9Bi3ImvhaC9-1)
 Track: Web
-
-## Preview
-
-No screenshot is committed to this repository and no live deployment is configured. To add a preview, place an image at `docs/preview.png` and reference it here:
-
-```markdown
-![Legal topics screen](./docs/preview.png)
-```
 
 ## Features
 
@@ -242,45 +234,3 @@ The layout is mobile-first and relies on Tailwind breakpoints:
 - The app shell uses `h-screen` with internal scrolling on the card grid, keeping the header and filters in place.
 
 At the 390px mobile requirement, the layout resolves to a single column with the horizontal filter row and full-width search input. No fixed widths force horizontal page overflow. Cards truncate summaries to two lines via `line-clamp-2`.
-
-## Challenge requirements
-
-Implemented and working:
-
-- Browse the full set of 12 sample legal topics
-- Topic cards with title, summary, law reference, and popular indicator
-- Category filtering across all four categories plus `All`
-- Search by title and summary, case-insensitive, debounced
-- Topic count
-- Loading, error, and empty states
-- Responsive layout down to mobile widths
-- TypeScript throughout, with a production build and lint passing
-- Unit tests for `List` filtering and states
-
-Not implemented in this submission:
-
-- Live deployment and committed screenshots (neither exists in the repository)
-- A real backend; the app uses local mock data unless `VITE_API_URL` is configured
-- Filtered result counts — the count reflects the loaded total
-- In-place retry — "Try again" reloads the page rather than refetching
-- Topic detail view or navigation
-- Pagination, sorting, or URL-persisted filter/search state
-- Automated tests for `Filter`, `Search`, `MainScreen`, or `App`
-- Code coverage reporting
-- Visible focus styling for the search input (it uses `focus:outline-none` without a replacement) and `aria-pressed` state on filter buttons
-
-## Future improvements
-
-- Connect a real topics endpoint and handle pagination server-side.
-- Replace the full-page reload on retry with a refetch function inside `List`.
-- Show both total and filtered counts, updating as filters change.
-- Add integration tests for category and search interaction in `MainScreen`, including the debounce.
-- Persist the selected category and search term in the URL.
-- Add a topic detail screen or expandable card for full summaries.
-- Improve accessibility: label the search input, expose filter selection with `aria-pressed`, and announce loading/error changes with `aria-live`.
-- Configure Vitest coverage and a CI workflow that runs lint, build, and tests.
-- Deploy the production build to a static host.
-
-## Acknowledgements
-
-Built for the [Artisans Labs Frontend Interview Challenge](https://www.figma.com/design/RNgAixDoS42gVqMxfEG8qN/Artisans-Labs-Interview-Scorecard?node-id=0-1&t=LE3iu9Bi3ImvhaC9-1). Design and challenge materials belong to Artisans Labs. The sample legal topics and starter project come from the provided challenge repository.
