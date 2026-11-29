@@ -20,7 +20,7 @@ const Card = ({ topic }: CardProps) => {
       <div className="flex flex-col gap-2">
         <h3 className="text-lg font-semibold ">{topic.title}</h3>
 
-        <p className=" truncate text-black/70 text-base ">{topic.summary}</p>
+        <p className=" line-clamp-2 text-black/70 text-base ">{topic.summary}</p>
 
         <div className=" flex text-secondary items-center gap-2 text-sm ">
           <HugeiconsIcon icon={Book01Icon} size={20} />
